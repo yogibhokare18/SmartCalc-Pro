@@ -384,40 +384,54 @@ and a compatible browser.
 
 ## 📂 Project Structure
 
-    SmartCalc-Pro/
-    │
-    ├── index.html
-    ├── manifest.json
-    ├── service-worker.js
-    ├── README.md
-    │
-    ├── assets/
-    │   ├── icons/
-    │   │   ├── icon.svg
-    │   │   ├── icon-192.png
-    │   │   ├── icon-512.png
-    │   │   └── maskable-icon-512.png
-    │   ├── images/
-    │   └── sounds/
-    │
-    ├── css/
-    │   ├── style.css
-    │   ├── themes.css
-    │   └── responsive.css
-    │
-    └── js/
-        ├── storage.js
-        ├── history.js
-        ├── calculator.js
-        ├── scientific.js
-        ├── programmer.js
-        ├── unit-converter.js
-        ├── currency.js
-        ├── graph.js
-        ├── theme.js
-        ├── keyboard.js
-        ├── voice.js
-        └── main.js
+SmartCalc-Pro/
+│
+├── index.html
+├── manifest.json
+├── service-worker.js
+├── README.md
+├── LICENSE
+├── .gitignore
+│
+├── assets/
+│   │
+│   ├── icons/
+│   │   ├── icon.svg
+│   │   ├── icon-192.png
+│   │   ├── icon-512.png
+│   │   └── maskable-icon-512.png
+│   │
+│   ├── images/
+│   │   ├── standard.png
+│   │   ├── scientific.png
+│   │   ├── programmer.png
+│   │   ├── unit-converter.png
+│   │   ├── currency.png
+│   │   ├── graph.png
+│   │   ├── themes.png
+│   │   ├── mobile.png
+│   │   └── pwa.png
+│   │
+│   └── sounds/
+│
+├── css/
+│   ├── style.css
+│   ├── themes.css
+│   └── responsive.css
+│
+└── js/
+    ├── storage.js
+    ├── history.js
+    ├── calculator.js
+    ├── scientific.js
+    ├── programmer.js
+    ├── unit-converter.js
+    ├── currency.js
+    ├── graph.js
+    ├── theme.js
+    ├── keyboard.js
+    ├── voice.js
+    └── main.js
 
 ---
 
