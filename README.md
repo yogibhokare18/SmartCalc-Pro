@@ -44,7 +44,7 @@ HTML5 and CSS3 with a modular architecture.
 
 ## 🌐 Live Demo
 
-GitHub Pages deployment: Coming soon.
+[🚀 Launch SmartCalc Pro](https://yogibhokare18.github.io/SmartCalc-Pro/)
 
 ---
 
