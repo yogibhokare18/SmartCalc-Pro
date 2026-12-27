@@ -382,8 +382,10 @@ and a compatible browser.
 
 ---
 
+
 ## 📂 Project Structure
 
+```text
 SmartCalc-Pro/
 │
 ├── index.html
@@ -394,7 +396,6 @@ SmartCalc-Pro/
 ├── .gitignore
 │
 ├── assets/
-│   │
 │   ├── icons/
 │   │   ├── icon.svg
 │   │   ├── icon-192.png
@@ -432,8 +433,7 @@ SmartCalc-Pro/
     ├── keyboard.js
     ├── voice.js
     └── main.js
-
----
+```
 
 ## 🏗️ Application Architecture
 
