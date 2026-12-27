@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="SmartCalc Pro - Advanced Multi-Purpose Calculator">
+
+    <meta name="author" content="Yoginand Bhokare">
+
+    <meta name="theme-color" content="#0f172a">
+
+    <title>SmartCalc Pro | Yoginand Bhokare</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body data-theme="dark">
+
+    <!-- Mobile Sidebar Overlay -->
+
+    <div class="sidebar-overlay"
+         id="sidebar-overlay"
+         aria-hidden="true">
+    </div>
+
+    <div class="app-container">
+
+        <!-- Sidebar Navigation -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <i class="fa-solid fa-calculator"></i>
+                <h2>SmartCalc <span>Pro</span></h2>
+                <p>Calculate Smarter.</p>
+            </div>
+
+            <nav class="navigation"
+                 aria-label="Calculator modes">
+
+                <button class="nav-btn active"
+                        data-mode="standard">
+                    <i class="fa-solid fa-calculator"></i>
+                    Standard
+                </button>
+
+                <button class="nav-btn"
+                        data-mode="scientific">
+                    <i class="fa-solid fa-square-root-variable"></i>
+                    Scientific
+                </button>
+
+                <button class="nav-btn"
+                        data-mode="programmer">
+                    <i class="fa-solid fa-code"></i>
+                    Programmer
+                </button>
+
+                <button class="nav-btn"
+                        data-mode="unit">
+                    <i class="fa-solid fa-ruler"></i>
+                    Unit Converter
+                </button>
+
+                <button class="nav-btn"
+                        data-mode="currency">
+                    <i class="fa-solid fa-coins"></i>
+                    Currency Converter
+                </button>
+
+                <button class="nav-btn"
+                        data-mode="graph">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Graph Calculator
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Version 1.0.0</p>
+                <p>CODEWITHYOGI_2005</p>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+            <!-- Header -->
+
+            <header class="top-header">
+
+                <button id="menu-toggle"
+                        aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="header-title">
+                    <h1 id="mode-title">Standard Calculator</h1>
+                    <p>Calculate Smarter. Work Faster.</p>
+                </div>
+
+                <div class="header-actions">
+
+                    
+                <!-- Theme Selector -->
+
+                <div class="theme-selector">
+
+                    <button id="theme-toggle"
+                            aria-label="Choose theme"
+                            aria-expanded="false"
+                            aria-controls="theme-menu">
+
+                        <i class="fa-solid fa-palette"></i>
+
+                    </button>
+
+                    <div class="theme-menu" id="theme-menu">
+
+                        <h3>Choose Theme</h3>
+
+                        <!-- Dark Mode -->
+
+                        <button class="theme-option active"
+                                data-theme="dark">
+
+                            <span class="theme-preview dark"></span>
+
+                            Dark Mode
+
+                            <i class="fa-solid fa-check theme-check"></i>
+
+                        </button>
+
+                        <!-- Light Mode -->
+
+                        <button class="theme-option"
+                                data-theme="light">
+
+                            <span class="theme-preview light"></span>
+
+                            Light Mode
+
+                            <i class="fa-solid fa-check theme-check"></i>
+
+                        </button>
+
+                        <!-- AMOLED Black -->
+
+                        <button class="theme-option"
+                                data-theme="amoled">
+
+                            <span class="theme-preview amoled"></span>
+
+                            AMOLED Black
+
+                            <i class="fa-solid fa-check theme-check"></i>
+
+                        </button>
+
+                        <!-- Neon Purple -->
+
+                        <button class="theme-option"
+                                data-theme="purple">
+
+                            <span class="theme-preview purple"></span>
+
+                            Neon Purple
+
+                            <i class="fa-solid fa-check theme-check"></i>
+
+                        </button>
+
+                        <!-- Ocean Blue -->
+
+                        <button class="theme-option"
+                                data-theme="ocean">
+
+                            <span class="theme-preview ocean"></span>
+
+                            Ocean Blue
+
+                            <i class="fa-solid fa-check theme-check"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                    <button id="fullscreen-btn"
+                            aria-label="Fullscreen">
+                        <i class="fa-solid fa-expand"></i>
+                    </button>
+
+                    <button id="voice-btn"
+                            aria-label="Voice input">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+
+                </div>
+
+            </header>
+
+            <div class="workspace">
+
+                <!-- Standard Calculator -->
+
+                <section class="mode-panel active"
+                         id="standard">
+
+                    <div class="calculator-card">
+
+                        <!-- Calculator Display -->
+
+                        <div class="display-container">
+
+                            <div id="expression"
+                                 class="expression">
+                            </div>
+
+                            <input type="text"
+                                   id="display"
+                                   value="0"
+                                   aria-label="Calculator result"
+                                   readonly>
+
+                            <button id="copy-result"
+                                    aria-label="Copy result">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
+
+                        </div>
+
+                        <!-- Memory Functions -->
+
+                        <div class="memory-buttons">
+
+                            <button data-memory="MC">MC</button>
+                            <button data-memory="MR">MR</button>
+                            <button data-memory="M+">M+</button>
+                            <button data-memory="M-">M-</button>
+                            <button data-memory="MS">MS</button>
+
+                        </div>
+
+                        <!-- Calculator Buttons -->
+
+                        <div class="calculator-buttons">
+
+                            <button data-action="clear"
+                                    class="danger">AC</button>
+
+                            <button data-action="delete">
+                                DEL
+                            </button>
+
+                            <button data-action="percent">
+                                %
+                            </button>
+
+                            <button data-value="/"
+                                    class="operator">÷</button>
+
+                            <button data-value="7">7</button>
+                            <button data-value="8">8</button>
+                            <button data-value="9">9</button>
+
+                            <button data-value="*"
+                                    class="operator">×</button>
+
+                            <button data-value="4">4</button>
+                            <button data-value="5">5</button>
+                            <button data-value="6">6</button>
+
+                            <button data-value="-"
+                                    class="operator">−</button>
+
+                            <button data-value="1">1</button>
+                            <button data-value="2">2</button>
+                            <button data-value="3">3</button>
+
+                            <button data-value="+"
+                                    class="operator">+</button>
+
+                            <button data-action="sign">
+                                +/−
+                            </button>
+
+                            <button data-value="0">0</button>
+                            <button data-value=".">.</button>
+
+                            <button data-action="calculate"
+                                    class="equal">=</button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Scientific Calculator -->
+
+                <section class="mode-panel"
+                         id="scientific">
+
+                    <div class="calculator-card">
+                        <h2>Scientific Calculator</h2>
+                        <div id="scientific-container"></div>
+                    </div>
+
+                </section>
+
+                <!-- Programmer Calculator -->
+
+                <section class="mode-panel"
+                         id="programmer">
+
+                    <div class="calculator-card">
+                        <h2>Programmer Calculator</h2>
+                        <div id="programmer-container"></div>
+                    </div>
+
+                </section>
+
+                <!-- Unit Converter -->
+
+                <section class="mode-panel"
+                         id="unit">
+
+                    <div class="calculator-card">
+                        <h2>Unit Converter</h2>
+                        <div id="unit-container"></div>
+                    </div>
+
+                </section>
+
+                <!-- Currency Converter -->
+
+                <section class="mode-panel"
+                         id="currency">
+
+                    <div class="calculator-card">
+                        <h2>Currency Converter</h2>
+                        <div id="currency-container"></div>
+                    </div>
+
+                </section>
+
+                <!-- Graph Calculator -->
+
+                <section class="mode-panel"
+                         id="graph">
+
+                    <div class="calculator-card">
+                        <h2>Graph Calculator</h2>
+                        <div id="graph-container"></div>
+                    </div>
+
+                </section>
+
+                <!-- Calculation History -->
+
+                
+                <!-- Advanced Calculation History -->
+
+                <aside class="history-panel">
+
+                    <div class="history-header">
+
+                        <h2>
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            History
+                        </h2>
+
+                        <div class="history-header-actions">
+
+                            <button id="export-history"
+                                    title="Export History"
+                                    aria-label="Export history as CSV">
+
+                                <i class="fa-solid fa-download"></i>
+
+                            </button>
+
+                            <button id="clear-history"
+                                    title="Clear History"
+                                    aria-label="Clear all history">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- History Search -->
+
+                    <div class="history-search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="search"
+                            id="history-search"
+                            placeholder="Search calculations..."
+                            aria-label="Search calculations">
+
+                    </div>
+
+
+                    <!-- History Counter -->
+
+                    <div id="history-count"
+                        class="history-count">
+
+                        0 Calculations
+
+                    </div>
+
+
+                    <!-- History List -->
+
+                    <div id="history-list"
+                        aria-live="polite">
+
+                        <p class="empty-history">
+
+                            No calculations yet.
+
+                        </p>
+
+                    </div>
+
+                </aside>
+
+
+            </div>
+
+            <!-- Footer -->
+
+            <footer class="footer">
+
+                <p>
+                    © 2026 SmartCalc Pro.
+                    All Rights Reserved.
+                </p>
+
+                <p>
+                    Designed & Developed by
+                    <strong>Yoginand Bhokare</strong>
+                </p>
+
+                <a href="https://github.com/yogibhokare18"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="fa-brands fa-github"></i>
+                    GitHub
+
+                </a>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript Files -->
+
+    <script src="js/storage.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/scientific.js"></script>
+    <script src="js/programmer.js"></script>
+    <script src="js/unit-converter.js"></script>
+    <script src="js/currency.js"></script>
+    <script src="js/graph.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/keyboard.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor Settings
+.vscode/
+.idea/
+
+# Dependencies
+node_modules/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+
+# Temporary Icon Generator
+generate-icons.html

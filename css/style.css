@@ -1,0 +1,4878 @@
+
+/* =========================================
+   SMARTCALC PRO
+   Developer: Yoginand Bhokare
+   Brand: CODEWITHYOGI_2005
+   Version: 1.0.0
+========================================= */
+
+/* 01. CSS VARIABLES */
+
+:root {
+    --bg-primary: #0b1120;
+    --bg-secondary: #111827;
+    --bg-card: #1e293b;
+    --bg-button: #253247;
+
+    --primary: #7c3aed;
+    --secondary: #2563eb;
+    --accent: #a78bfa;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+
+    --border-color: #334155;
+    --danger: #ef4444;
+    --success: #22c55e;
+
+    --gradient: linear-gradient(
+        135deg, #2563eb, #7c3aed
+    );
+
+    --shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+
+    --radius: 16px;
+    --transition: 0.25s ease;
+}
+
+/* 02. GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background var(--transition),
+                color var(--transition);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    transition: var(--transition);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--accent);
+}
+
+/* 03. APPLICATION LAYOUT */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 04. SIDEBAR */
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 25px 18px;
+
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    overflow-y: auto;
+}
+
+/* 05. BRAND */
+
+.brand {
+    text-align: center;
+    padding: 20px 0 35px;
+}
+
+.brand > i {
+    font-size: 45px;
+    color: var(--accent);
+    margin-bottom: 15px;
+
+    filter: drop-shadow(
+        0 0 12px rgba(124, 58, 237, 0.6)
+    );
+}
+
+.brand h2 {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.brand h2 span {
+    color: var(--accent);
+}
+
+.brand p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+}
+
+/* 06. NAVIGATION */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+    padding: 15px;
+
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 12px;
+}
+
+.nav-btn i {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.nav-btn:hover {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    transform: translateX(3px);
+}
+
+.nav-btn.active {
+    background: var(--gradient);
+    color: white;
+
+    box-shadow:
+        0 5px 20px rgba(124, 58, 237, 0.35);
+}
+
+/* 07. SIDEBAR FOOTER */
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 30px;
+    text-align: center;
+}
+
+.sidebar-footer p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin: 7px 0;
+}
+
+/* 08. MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* 09. TOP HEADER */
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 20px;
+    margin-bottom: 30px;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.header-title {
+    flex: 1;
+}
+
+.header-title h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.header-title p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* 10. HEADER ACTION BUTTONS */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-actions button,
+#menu-toggle {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    font-size: 17px;
+}
+
+.header-actions button:hover,
+#menu-toggle:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-3px);
+}
+
+#menu-toggle {
+    display: none;
+}
+
+/* 11. WORKSPACE */
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 25px;
+    align-items: start;
+    flex: 1;
+}
+
+/* 12. CALCULATOR MODES */
+
+.mode-panel {
+    display: none;
+    min-width: 0;
+}
+
+.mode-panel.active {
+    display: block;
+    animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 13. CALCULATOR CARD */
+
+.calculator-card {
+    width: 100%;
+    padding: 25px;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.calculator-card h2 {
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+/* 14. CALCULATOR DISPLAY */
+
+.display-container {
+    position: relative;
+    padding: 20px;
+    margin-bottom: 20px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+
+    box-shadow:
+        inset 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.expression {
+    min-height: 25px;
+    margin-bottom: 10px;
+
+    color: var(--text-secondary);
+    font-size: 16px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+#display {
+    width: 100%;
+    height: 70px;
+    padding-right: 5px;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: var(--text-primary);
+    font-size: clamp(28px, 4vw, 45px);
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+#copy-result {
+    display: block;
+    margin-left: auto;
+    margin-top: 10px;
+
+    width: 35px;
+    height: 35px;
+
+    background: var(--bg-button);
+    color: var(--text-secondary);
+    border-radius: 8px;
+}
+
+#copy-result:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* 15. MEMORY BUTTONS */
+
+.memory-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.memory-buttons button {
+    padding: 12px 4px;
+
+    background: transparent;
+    color: var(--accent);
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.memory-buttons button:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* 16. CALCULATOR BUTTON GRID */
+
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.calculator-buttons button {
+    min-height: 70px;
+    padding: 10px;
+
+    background: var(--bg-button);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    font-size: 23px;
+    font-weight: 500;
+
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* 17. BUTTON ANIMATIONS */
+
+.calculator-buttons button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 6px 18px rgba(124, 58, 237, 0.2);
+}
+
+.calculator-buttons button:active {
+    transform: scale(0.95);
+    box-shadow: none;
+}
+
+/* 18. OPERATOR BUTTONS */
+
+.calculator-buttons .operator {
+    background: var(--secondary);
+    border-color: transparent;
+    color: white;
+}
+
+/* 19. EQUAL BUTTON */
+
+.calculator-buttons .equal {
+    background: var(--gradient);
+    border-color: transparent;
+    color: white;
+    font-weight: 700;
+
+    box-shadow:
+        0 5px 20px rgba(124, 58, 237, 0.35);
+}
+
+/* 20. CLEAR BUTTON */
+
+.calculator-buttons .danger {
+    background: #b91c1c;
+    border-color: transparent;
+    color: white;
+}
+
+/* 21. HISTORY PANEL */
+
+.history-panel {
+    min-height: 400px;
+    max-height: 680px;
+
+    padding: 20px;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+    overflow-y: auto;
+}
+
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.history-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+}
+
+.history-header h2 i {
+    color: var(--accent);
+}
+
+#clear-history {
+    width: 35px;
+    height: 35px;
+
+    background: var(--bg-card);
+    color: var(--danger);
+    border-radius: 8px;
+}
+
+#clear-history:hover {
+    background: #b91c1c;
+    color: white;
+}
+
+/* 22. HISTORY ITEMS */
+
+.history-item {
+    padding: 15px;
+    margin-bottom: 12px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    cursor: pointer;
+    transition: var(--transition);
+    overflow-wrap: anywhere;
+}
+
+.history-item:hover {
+    border-color: var(--primary);
+    transform: translateX(-3px);
+}
+
+.history-expression {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: right;
+}
+
+.history-result {
+    margin-top: 8px;
+    font-size: 24px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.history-time {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.empty-history {
+    padding: 35px 10px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* 23. COMMON FORM ELEMENTS */
+
+.calculator-card input:not(#display),
+.calculator-card select {
+    width: 100%;
+    padding: 14px;
+
+    background: var(--bg-card);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.calculator-card input:focus,
+.calculator-card select:focus {
+    border-color: var(--primary);
+}
+
+.calculator-card label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.primary-btn {
+    padding: 14px 20px;
+    background: var(--gradient);
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.primary-btn:hover {
+    filter: brightness(1.15);
+}
+
+/* 24. CONVERTER LAYOUT */
+
+.converter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.result-box {
+    padding: 20px;
+    margin-top: 20px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    text-align: center;
+    font-size: 25px;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+}
+
+/* 25. GRAPH CONTAINER */
+
+#graph-container canvas {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+/* 26. FOOTER */
+
+.footer {
+    margin-top: 30px;
+    padding: 20px;
+
+    text-align: center;
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+}
+
+.footer p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.footer strong {
+    color: var(--accent);
+}
+
+.footer a {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* 27. CUSTOM SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+/* 28. TEXT SELECTION */
+
+::selection {
+    background: var(--primary);
+    color: white;
+}
+
+/* 29. VOICE INPUT ANIMATION */
+
+#voice-btn.listening {
+    background: var(--danger);
+    color: white;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 #ef444455;
+    }
+
+    50% {
+        box-shadow: 0 0 0 10px #ef444400;
+    }
+}
+
+/* 30. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =========================================
+   ADVANCED HISTORY PANEL
+========================================= */
+
+
+/* HISTORY HEADER ACTIONS */
+
+.history-header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+#export-history {
+    width: 35px;
+    height: 35px;
+
+    background: var(--bg-card);
+    color: var(--accent);
+
+    border-radius: 8px;
+}
+
+#export-history:hover {
+    background: var(--primary);
+    color: white;
+}
+
+
+/* HISTORY SEARCH */
+
+.history-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px;
+    margin-bottom: 12px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.history-search-box i {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+#history-search {
+    width: 100%;
+    min-width: 0;
+
+    background: transparent;
+    color: var(--text-primary);
+
+    border: none;
+
+    font-size: 13px;
+}
+
+#history-search::placeholder {
+    color: var(--text-secondary);
+}
+
+
+/* HISTORY COUNTER */
+
+.history-count {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    margin-bottom: 15px;
+}
+
+
+/* HISTORY ITEM ACTIONS */
+
+.history-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+
+    margin-top: 12px;
+    padding-top: 10px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.history-action-btn {
+    width: 32px;
+    height: 32px;
+
+    background: var(--bg-button);
+    color: var(--text-secondary);
+
+    border-radius: 7px;
+
+    font-size: 12px;
+}
+
+.history-action-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.delete-history-btn:hover {
+    background: #b91c1c;
+    color: white;
+}
+
+
+/* TOAST NOTIFICATIONS */
+
+#toast-container {
+    position: fixed;
+
+    bottom: 25px;
+    right: 25px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    z-index: 9999;
+
+    max-width: calc(100vw - 30px);
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 20px;
+
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--success);
+
+    border-radius: 10px;
+
+    box-shadow: var(--shadow);
+
+    font-size: 14px;
+
+    animation: toastSlideIn 0.3s ease;
+}
+
+.toast-success i {
+    color: var(--success);
+}
+
+.toast-error {
+    border-left-color: var(--danger);
+}
+
+.toast-error i {
+    color: var(--danger);
+}
+
+.toast-hide {
+    opacity: 0;
+    transform: translateX(20px);
+
+    transition: 0.3s ease;
+}
+
+@keyframes toastSlideIn {
+
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 480px) {
+
+    #toast-container {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .toast {
+        padding: 12px 15px;
+        font-size: 12px;
+    }
+
+    .history-action-btn {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+
+/* =========================================
+   SCIENTIFIC CALCULATOR DESIGN
+========================================= */
+
+
+/* 01. SCIENTIFIC TOOLBAR */
+
+.scientific-toolbar {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-bottom: 20px;
+
+}
+
+
+/* 02. DEGREE / RADIAN SWITCH */
+
+.angle-switch {
+
+    display: flex;
+    gap: 5px;
+
+    padding: 5px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+}
+
+.angle-switch button {
+
+    padding: 10px 18px;
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.angle-switch button.active {
+
+    background: var(--gradient);
+
+    color: white;
+
+}
+
+#scientific-angle-label {
+
+    color: var(--accent);
+
+    font-size: 13px;
+
+}
+
+
+/* 03. SCIENTIFIC DISPLAY */
+
+#scientific-display {
+
+    width: 100%;
+
+    height: 70px;
+
+    padding: 5px;
+
+    background: transparent;
+
+    color: var(--text-primary);
+
+    border: none;
+
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 600;
+
+    text-align: right;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+/* 04. COPY BUTTON */
+
+.scientific-copy {
+
+    display: block;
+
+    margin-left: auto;
+    margin-top: 10px;
+
+    width: 36px;
+    height: 36px;
+
+    background: var(--bg-button);
+
+    color: var(--text-secondary);
+
+    border-radius: 8px;
+
+}
+
+.scientific-copy:hover {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+
+/* 05. SCIENTIFIC BUTTON GRID */
+
+.scientific-buttons {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 10px;
+
+}
+
+
+/* 06. COMMON BUTTON DESIGN */
+
+.scientific-buttons button {
+
+    min-height: 52px;
+
+    padding: 8px 3px;
+
+    background: var(--bg-button);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+
+    transition: var(--transition);
+
+}
+
+
+/* 07. SCIENTIFIC FUNCTION BUTTONS */
+
+.scientific-buttons .scientific-function {
+
+    background: var(--bg-card);
+
+    color: var(--accent);
+
+    font-size: 14px;
+
+}
+
+
+/* 08. NUMBER BUTTONS */
+
+.scientific-buttons .number {
+
+    font-size: 21px;
+
+}
+
+
+/* 09. OPERATOR BUTTONS */
+
+.scientific-buttons .operator {
+
+    background: var(--secondary);
+
+    color: white;
+
+    border-color: transparent;
+
+    font-size: 22px;
+
+}
+
+
+/* 10. UTILITY BUTTONS */
+
+.scientific-buttons .utility {
+
+    background: var(--bg-card);
+
+    color: var(--accent);
+
+}
+
+
+/* 11. CLEAR BUTTON */
+
+.scientific-buttons .danger {
+
+    background: #b91c1c;
+
+    color: white;
+
+    border-color: transparent;
+
+}
+
+
+/* 12. EQUAL BUTTON */
+
+.scientific-buttons .equal {
+
+    grid-column: span 2;
+
+    background: var(--gradient);
+
+    color: white;
+
+    border-color: transparent;
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+}
+
+
+/* 13. BUTTON ANIMATIONS */
+
+.scientific-buttons button:hover {
+
+    filter: brightness(1.2);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 15px rgba(124, 58, 237, 0.2);
+
+}
+
+.scientific-buttons button:active {
+
+    transform: scale(0.95);
+
+}
+
+
+/* 14. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .scientific-buttons {
+
+        gap: 8px;
+
+    }
+
+    .scientific-buttons button {
+
+        min-height: 48px;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .scientific-buttons {
+
+        gap: 6px;
+
+    }
+
+    .scientific-buttons button {
+
+        min-height: 46px;
+
+        font-size: 13px;
+
+        padding: 6px 2px;
+
+    }
+
+    .scientific-buttons .number {
+
+        font-size: 18px;
+
+    }
+
+    #scientific-display {
+
+        height: 55px;
+
+        font-size: 25px;
+
+    }
+
+    .angle-switch button {
+
+        padding: 10px 12px;
+
+    }
+
+    #scientific-angle-label {
+
+        font-size: 11px;
+
+    }
+
+}
+
+
+/* 15. TOUCHSCREEN OPTIMIZATION */
+
+@media (hover: none) {
+
+    .scientific-buttons button:hover {
+
+        transform: none;
+
+    }
+
+}
+
+
+/* =========================================
+   PROGRAMMER CALCULATOR DESIGN
+========================================= */
+
+
+/* 01. PROGRAMMER TOOLBAR */
+
+.programmer-toolbar {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* 02. NUMBER BASE SWITCH */
+
+.programmer-base-switch {
+
+    display: flex;
+
+    gap: 5px;
+
+    padding: 5px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+}
+
+.programmer-base-switch button {
+
+    padding: 10px 14px;
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.programmer-base-switch button.active {
+
+    background: var(--gradient);
+
+    color: white;
+
+}
+
+
+/* 03. WORD SIZE SELECT */
+
+#programmer-word-size {
+
+    width: auto;
+
+    min-width: 140px;
+
+    padding: 10px;
+
+    font-size: 12px;
+
+}
+
+
+/* 04. PROGRAMMER DISPLAY */
+
+#programmer-display {
+
+    width: 100%;
+
+    height: 70px;
+
+    background: transparent;
+
+    color: var(--text-primary);
+
+    border: none;
+
+    font-size: clamp(24px, 3vw, 38px);
+
+    font-family: monospace;
+
+    text-align: right;
+
+}
+
+
+/* 05. BASE CONVERSIONS */
+
+.base-conversions {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 20px;
+
+}
+
+.base-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    width: 100%;
+
+    padding: 12px;
+
+    background: var(--bg-card);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    text-align: left;
+
+}
+
+.base-row span {
+
+    min-width: 35px;
+
+    color: var(--accent);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+.base-row strong {
+
+    flex: 1;
+
+    min-width: 0;
+
+    font-family: monospace;
+
+    font-size: 15px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.base-row.active {
+
+    border-color: var(--primary);
+
+    box-shadow:
+
+        inset 3px 0 0 var(--primary);
+
+}
+
+
+/* 06. BIT VISUALIZATION */
+
+.bit-visualizer {
+
+    padding: 15px;
+
+    margin-bottom: 20px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+}
+
+.bit-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+}
+
+.bit-header h3 {
+
+    font-size: 15px;
+
+    color: var(--text-primary);
+
+}
+
+#bit-size-label {
+
+    color: var(--accent);
+
+    font-size: 12px;
+
+}
+
+.bit-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(8, minmax(0, 1fr));
+
+    gap: 6px;
+
+}
+
+.bit-cell {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 4px;
+
+    min-height: 44px;
+
+    padding: 5px;
+
+    background: var(--bg-button);
+
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 6px;
+
+    font-family: monospace;
+
+}
+
+.bit-cell strong {
+
+    font-size: 17px;
+
+}
+
+.bit-index {
+
+    font-size: 9px;
+
+}
+
+.bit-cell.bit-active {
+
+    background: var(--primary);
+
+    color: white;
+
+    border-color: var(--accent);
+
+}
+
+.bit-help {
+
+    margin-top: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+}
+
+
+/* 07. PROGRAMMER BUTTON GRID */
+
+.programmer-buttons {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+
+}
+
+.programmer-buttons button {
+
+    min-height: 52px;
+
+    padding: 10px 5px;
+
+    background: var(--bg-button);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+
+}
+
+
+/* 08. LOGICAL OPERATORS */
+
+.programmer-buttons .logic {
+
+    background: var(--bg-card);
+
+    color: var(--accent);
+
+    font-family: monospace;
+
+    font-size: 14px;
+
+}
+
+
+/* 09. NUMBER BUTTONS */
+
+.programmer-buttons .digit {
+
+    font-family: monospace;
+
+    font-size: 20px;
+
+}
+
+
+/* 10. ARITHMETIC OPERATORS */
+
+.programmer-buttons .operator {
+
+    background: var(--secondary);
+
+    color: white;
+
+    border-color: transparent;
+
+    font-size: 22px;
+
+}
+
+
+/* 11. CLEAR BUTTON */
+
+.programmer-buttons .danger {
+
+    background: #b91c1c;
+
+    color: white;
+
+    border-color: transparent;
+
+}
+
+
+/* 12. EQUAL BUTTON */
+
+.programmer-buttons .equal {
+
+    grid-column: span 4;
+
+    background: var(--gradient);
+
+    color: white;
+
+    border-color: transparent;
+
+    font-size: 24px;
+
+}
+
+
+/* 13. DISABLED DIGITS */
+
+.programmer-buttons button:disabled {
+
+    opacity: 0.25;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+
+    transform: none;
+
+}
+
+
+/* 14. BUTTON ANIMATIONS */
+
+.programmer-buttons button:not(:disabled):hover,
+
+.bit-cell:hover {
+
+    filter: brightness(1.2);
+
+    transform: translateY(-2px);
+
+}
+
+.programmer-buttons button:not(:disabled):active,
+
+.bit-cell:active {
+
+    transform: scale(0.95);
+
+}
+
+
+/* 15. MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 480px) {
+
+    .programmer-toolbar {
+
+        gap: 10px;
+
+    }
+
+    .programmer-base-switch {
+
+        width: 100%;
+
+    }
+
+    .programmer-base-switch button {
+
+        flex: 1;
+
+        padding: 10px 6px;
+
+        font-size: 12px;
+
+    }
+
+    #programmer-word-size {
+
+        width: 100%;
+
+    }
+
+    #programmer-display {
+
+        height: 55px;
+
+        font-size: 25px;
+
+    }
+
+    .programmer-buttons {
+
+        gap: 7px;
+
+    }
+
+    .programmer-buttons button {
+
+        min-height: 48px;
+
+        font-size: 13px;
+
+    }
+
+    .programmer-buttons .digit {
+
+        font-size: 18px;
+
+    }
+
+    .bit-visualizer {
+
+        padding: 10px;
+
+    }
+
+    .bit-grid {
+
+        gap: 4px;
+
+    }
+
+    .bit-cell {
+
+        padding: 3px;
+
+        min-height: 44px;
+
+    }
+
+    .bit-cell strong {
+
+        font-size: 14px;
+
+    }
+
+    .bit-index {
+
+        font-size: 8px;
+
+    }
+
+    .base-row strong {
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+/* 16. TOUCH OPTIMIZATION */
+
+@media (hover: none) {
+
+    .programmer-buttons button:hover,
+
+    .bit-cell:hover {
+
+        transform: none;
+
+    }
+
+}
+
+
+/* =========================================
+   UNIVERSAL UNIT CONVERTER DESIGN
+========================================= */
+
+
+/* 01. INTRODUCTION */
+
+.unit-intro {
+
+    margin: 12px 0 20px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+}
+
+
+/* 02. CATEGORY GRID */
+
+.unit-categories {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(100px, 1fr));
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* 03. CATEGORY BUTTONS */
+
+.unit-category-btn {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 85px;
+
+    padding: 12px 6px;
+
+    background: var(--bg-card);
+
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+    font-size: 12px;
+
+    transition: var(--transition);
+
+}
+
+.unit-category-btn i {
+
+    font-size: 23px;
+
+    color: var(--accent);
+
+}
+
+.unit-category-btn:hover {
+
+    border-color: var(--primary);
+
+    transform: translateY(-2px);
+
+}
+
+.unit-category-btn.active {
+
+    background: var(--gradient);
+
+    color: white;
+
+    border-color: transparent;
+
+}
+
+.unit-category-btn.active i {
+
+    color: white;
+
+}
+
+
+/* 04. CONVERSION CARD */
+
+.unit-conversion-card {
+
+    padding: 20px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 16px;
+
+}
+
+
+/* 05. INPUT FIELDS */
+
+.unit-field {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+
+}
+
+.unit-field label {
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+.unit-field input,
+
+.unit-field select {
+
+    width: 100%;
+
+    min-height: 50px;
+
+    padding: 14px;
+
+    background: var(--bg-card);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+}
+
+.unit-field input:focus,
+
+.unit-field select:focus {
+
+    border-color: var(--primary);
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 2px;
+
+}
+
+#unit-input {
+
+    font-size: 25px;
+
+    font-weight: 600;
+
+}
+
+
+/* 06. SWAP BUTTON */
+
+.unit-swap-wrapper {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin: 5px 0 18px;
+
+}
+
+.unit-swap-btn {
+
+    width: 48px;
+
+    height: 48px;
+
+    background: var(--gradient);
+
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: 18px;
+
+    transition: var(--transition);
+
+}
+
+.unit-swap-btn i {
+
+    transform: rotate(90deg);
+
+}
+
+.unit-swap-btn:hover {
+
+    transform: rotate(180deg);
+
+}
+
+
+/* 07. CONVERSION RESULT */
+
+.unit-result-box {
+
+    padding: 25px 15px;
+
+    margin: 25px 0 18px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--primary);
+
+    border-radius: 15px;
+
+    text-align: center;
+
+}
+
+.unit-result-box > span {
+
+    color: var(--accent);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+}
+
+#unit-result {
+
+    margin: 12px 0;
+
+    color: var(--text-primary);
+
+    font-size: clamp(28px, 5vw, 45px);
+
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+
+}
+
+#unit-result-label {
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+}
+
+
+/* 08. CONVERSION FORMULA */
+
+.unit-formula-box {
+
+    padding: 15px;
+
+    margin-bottom: 18px;
+
+    background: var(--bg-card);
+
+    border-left: 4px solid var(--primary);
+
+    border-radius: 8px;
+
+}
+
+.unit-formula-box h4 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 10px;
+
+    color: var(--accent);
+
+    font-size: 13px;
+
+}
+
+#unit-formula {
+
+    color: var(--text-primary);
+
+    font-family: monospace;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* 09. ACTION BUTTONS */
+
+.unit-actions {
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 10px;
+
+}
+
+.unit-actions button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 48px;
+
+    padding: 12px 8px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+.unit-secondary-btn {
+
+    background: var(--bg-button);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+
+    transition: var(--transition);
+
+}
+
+.unit-secondary-btn:hover {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+
+/* 10. ERROR MESSAGE */
+
+.unit-error {
+
+    color: var(--danger);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+}
+
+.unit-error:not(:empty) {
+
+    margin-bottom: 15px;
+
+}
+
+
+/* 11. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .unit-categories {
+
+        grid-template-columns:
+            repeat(auto-fit, minmax(90px, 1fr));
+
+    }
+
+    .unit-conversion-card {
+
+        padding: 15px;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .unit-categories {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 7px;
+
+    }
+
+    .unit-category-btn {
+
+        min-height: 75px;
+
+        font-size: 10px;
+
+    }
+
+    .unit-category-btn i {
+
+        font-size: 19px;
+
+    }
+
+    .unit-conversion-card {
+
+        padding: 12px;
+
+    }
+
+    .unit-actions {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+    #unit-convert {
+
+        grid-column: span 2;
+
+    }
+
+    #unit-result {
+
+        font-size: 30px;
+
+    }
+
+    #unit-formula {
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+/* 12. TOUCHSCREEN OPTIMIZATION */
+
+@media (hover: none) {
+
+    .unit-category-btn:hover,
+
+    .unit-swap-btn:hover {
+
+        transform: none;
+
+    }
+
+}
+
+
+/* =========================================
+   CURRENCY CONVERTER DESIGN
+========================================= */
+
+
+/* 01. INTRODUCTION */
+
+.currency-intro {
+
+    margin: 12px 0 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+
+}
+
+
+/* 02. API STATUS BAR */
+
+.currency-status-bar {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 12px;
+    margin-bottom: 20px;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+}
+
+.currency-status {
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+
+}
+
+.currency-status.success {
+
+    color: var(--success);
+
+}
+
+.currency-status.warning {
+
+    color: #f59e0b;
+
+}
+
+.currency-status.error {
+
+    color: var(--danger);
+
+}
+
+.currency-status.loading {
+
+    color: var(--accent);
+
+}
+
+
+/* 03. REFRESH BUTTON */
+
+.currency-refresh-btn {
+
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    background: var(--bg-button);
+    color: var(--accent);
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    font-size: 17px;
+    transition: var(--transition);
+
+}
+
+.currency-refresh-btn:hover {
+
+    background: var(--primary);
+    color: white;
+
+}
+
+.currency-refresh-btn.loading i {
+
+    animation: currency-spin 1s linear infinite;
+
+}
+
+@keyframes currency-spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* 04. CONVERSION CARD */
+
+.currency-conversion-card {
+
+    padding: 20px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+
+}
+
+
+/* 05. INPUT FIELDS */
+
+.currency-field {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+    margin-bottom: 18px;
+
+}
+
+.currency-field label {
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.currency-field input,
+.currency-field select {
+
+    width: 100%;
+    min-height: 50px;
+
+    padding: 14px;
+
+    background: var(--bg-card);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    font-size: 15px;
+
+}
+
+.currency-field input:focus,
+.currency-field select:focus {
+
+    border-color: var(--primary);
+
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+
+}
+
+#currency-amount {
+
+    font-size: 26px;
+    font-weight: 600;
+
+}
+
+
+/* 06. SWAP BUTTON */
+
+.currency-swap-wrapper {
+
+    display: flex;
+    justify-content: center;
+
+    margin: 5px 0 18px;
+
+}
+
+.currency-swap-btn {
+
+    width: 48px;
+    height: 48px;
+
+    background: var(--gradient);
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: 18px;
+    transition: var(--transition);
+
+}
+
+.currency-swap-btn i {
+
+    transform: rotate(90deg);
+
+}
+
+.currency-swap-btn:hover {
+
+    transform: rotate(180deg);
+
+}
+
+
+/* 07. CONVERSION RESULT */
+
+.currency-result-box {
+
+    padding: 25px 15px;
+    margin: 25px 0 18px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--primary);
+    border-radius: 15px;
+
+    text-align: center;
+
+}
+
+.currency-result-box > span {
+
+    color: var(--accent);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+}
+
+#currency-result {
+
+    margin: 12px 0;
+
+    color: var(--text-primary);
+
+    font-size: clamp(28px, 5vw, 45px);
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+
+}
+
+#currency-result-label {
+
+    color: var(--text-secondary);
+    font-size: 14px;
+
+}
+
+
+/* 08. EXCHANGE RATE BOX */
+
+.exchange-rate-box {
+
+    padding: 15px;
+    margin-bottom: 15px;
+
+    background: var(--bg-card);
+
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+
+}
+
+.exchange-rate-box h4 {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+    margin-bottom: 12px;
+
+    color: var(--accent);
+    font-size: 13px;
+
+}
+
+#currency-rate {
+
+    color: var(--text-primary);
+
+    font-size: 17px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+}
+
+#currency-reverse-rate {
+
+    margin-top: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    overflow-wrap: anywhere;
+
+}
+
+
+/* 09. LAST UPDATED */
+
+.currency-update-info {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+    margin-bottom: 20px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.5;
+
+}
+
+.currency-update-info i {
+
+    color: var(--accent);
+
+}
+
+
+/* 10. ACTION BUTTONS */
+
+.currency-actions {
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 10px;
+
+}
+
+.currency-actions button {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 48px;
+    padding: 12px 8px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.currency-secondary-btn {
+
+    background: var(--bg-button);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+
+    transition: var(--transition);
+
+}
+
+.currency-secondary-btn:hover {
+
+    background: var(--primary);
+    color: white;
+
+}
+
+.currency-actions button:disabled,
+.currency-refresh-btn:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+
+/* 11. ERROR MESSAGE */
+
+.currency-error {
+
+    color: var(--danger);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+}
+
+.currency-error:not(:empty) {
+
+    margin-bottom: 15px;
+
+}
+
+
+/* 12. POPULAR CURRENCIES */
+
+.currency-popular {
+
+    margin-top: 25px;
+
+}
+
+.currency-popular h3 {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    margin-bottom: 10px;
+
+    color: var(--text-primary);
+
+    font-size: 18px;
+
+}
+
+.currency-popular h3 i {
+
+    color: var(--accent);
+
+}
+
+#currency-popular-label {
+
+    margin-bottom: 15px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+
+}
+
+.popular-currency-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(130px, 1fr));
+
+    gap: 10px;
+
+}
+
+
+/* 13. POPULAR CURRENCY CARD */
+
+.popular-currency-card {
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 10px;
+    padding: 15px;
+
+    background: var(--bg-card);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    text-align: left;
+
+    transition: var(--transition);
+
+}
+
+.popular-currency-card span {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+}
+
+.popular-currency-card strong {
+
+    color: var(--text-primary);
+
+    font-size: 20px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.popular-currency-card small {
+
+    color: var(--accent);
+
+    font-size: 11px;
+    font-weight: 600;
+
+}
+
+.popular-currency-card:hover {
+
+    border-color: var(--primary);
+
+    transform: translateY(-3px);
+
+}
+
+
+/* 14. DISCLAIMER */
+
+.currency-disclaimer {
+
+    margin-top: 25px;
+    padding: 15px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    line-height: 1.7;
+
+}
+
+.currency-disclaimer a {
+
+    color: var(--accent);
+
+    text-decoration: underline;
+
+}
+
+
+/* 15. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .currency-conversion-card {
+
+        padding: 15px;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .currency-conversion-card {
+
+        padding: 12px;
+
+    }
+
+    .currency-actions {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+    #currency-convert {
+
+        grid-column: span 2;
+
+    }
+
+    #currency-result {
+
+        font-size: 30px;
+
+    }
+
+    .popular-currency-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .popular-currency-card {
+
+        padding: 12px;
+
+    }
+
+    .popular-currency-card strong {
+
+        font-size: 17px;
+
+    }
+
+    .currency-popular h3 {
+
+        font-size: 16px;
+
+    }
+
+}
+
+
+/* 16. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .currency-refresh-btn.loading i {
+
+        animation: none;
+
+    }
+
+}
+
+
+/* =========================================
+   SMARTCALC PRO - GRAPH CALCULATOR DESIGN
+========================================= */
+
+
+/* 01. GRAPH INTRODUCTION */
+
+.graph-intro {
+
+    margin: 12px 0 20px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+}
+
+
+/* 02. GRAPH INPUT */
+
+.graph-input-group {
+
+    padding: 18px;
+
+    margin-bottom: 15px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 14px;
+
+}
+
+.graph-input-group label,
+.graph-evaluation label {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+.graph-input-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.graph-prefix {
+
+    flex-shrink: 0;
+
+    color: var(--accent);
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+}
+
+#graph-expression {
+
+    flex: 1;
+
+    min-width: 0;
+
+    min-height: 48px;
+
+    font-family: monospace;
+
+    font-size: 18px;
+
+}
+
+#graph-add {
+
+    flex-shrink: 0;
+
+    min-height: 48px;
+
+    padding: 12px 18px;
+
+}
+
+.graph-hint {
+
+    margin-top: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+
+/* 03. QUICK FUNCTIONS */
+
+.graph-presets-section {
+
+    margin: 20px 0;
+
+}
+
+.graph-presets-section h4,
+.graph-functions-section h4,
+.graph-evaluation h4,
+.graph-help h4 {
+
+    margin-bottom: 15px;
+
+    color: var(--text-primary);
+
+    font-size: 15px;
+
+}
+
+.graph-presets {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(100px, 1fr));
+
+    gap: 8px;
+
+}
+
+.graph-preset-btn {
+
+    min-height: 44px;
+
+    padding: 12px 8px;
+
+    background: var(--bg-button);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 9px;
+
+    font-size: 12px;
+
+    transition: var(--transition);
+
+}
+
+.graph-preset-btn:hover {
+
+    background: var(--primary);
+
+    color: white;
+
+    border-color: transparent;
+
+}
+
+
+/* 04. ACTIVE FUNCTIONS */
+
+.graph-functions-section {
+
+    margin-bottom: 20px;
+
+}
+
+#graph-function-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+.graph-function-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+}
+
+.graph-color {
+
+    width: 14px;
+
+    height: 14px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+}
+
+.graph-function-label {
+
+    flex: 1;
+
+    min-width: 0;
+
+    color: var(--text-primary);
+
+    font-family: monospace;
+
+    font-size: 15px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.graph-function-item button {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    background: var(--bg-button);
+
+    color: var(--text-secondary);
+
+    border-radius: 8px;
+
+    transition: var(--transition);
+
+}
+
+.graph-function-item button:hover {
+
+    color: var(--accent);
+
+}
+
+.graph-function-item button:last-child:hover {
+
+    color: var(--danger);
+
+}
+
+.graph-empty {
+
+    padding: 15px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+
+    font-size: 13px;
+
+}
+
+
+/* 05. GRAPH TOOLBAR */
+
+.graph-toolbar {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: flex-end;
+
+    gap: 8px;
+
+    margin-bottom: 12px;
+
+}
+
+.graph-toolbar button {
+
+    width: 44px;
+
+    height: 44px;
+
+    background: var(--bg-button);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 9px;
+
+    font-size: 16px;
+
+    transition: var(--transition);
+
+}
+
+.graph-toolbar button:hover {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+#graph-clear:hover {
+
+    background: var(--danger);
+
+}
+
+
+/* 06. GRAPH CANVAS */
+
+.graph-canvas-wrapper {
+
+    width: 100%;
+
+    overflow: hidden;
+
+    background: var(--bg-primary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 14px;
+
+}
+
+#graph-canvas {
+
+    display: block;
+
+    width: 100%;
+
+    height: 420px;
+
+    cursor: grab;
+
+    touch-action: none;
+
+}
+
+#graph-canvas.dragging {
+
+    cursor: grabbing;
+
+}
+
+
+/* 07. COORDINATE INFORMATION */
+
+.graph-information {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 14px 4px;
+
+    color: var(--text-secondary);
+
+    font-family: monospace;
+
+    font-size: 12px;
+
+}
+
+
+/* 08. FUNCTION EVALUATION */
+
+.graph-evaluation {
+
+    margin-top: 20px;
+
+    padding: 20px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 14px;
+
+}
+
+#graph-x-value {
+
+    margin-bottom: 12px;
+
+    font-size: 18px;
+
+}
+
+#graph-evaluate {
+
+    width: 100%;
+
+    min-height: 48px;
+
+}
+
+#graph-evaluation-result {
+
+    margin-top: 15px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+}
+
+.graph-evaluation-item {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 14px;
+
+    margin-bottom: 8px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 9px;
+
+}
+
+.graph-evaluation-item strong {
+
+    font-size: 17px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* 09. ERROR HANDLING */
+
+.graph-error {
+
+    color: var(--danger);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+}
+
+.graph-error:not(:empty) {
+
+    padding: 12px;
+
+    border: 1px solid var(--danger);
+
+    border-radius: 8px;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* 10. GRAPH HELP */
+
+.graph-help {
+
+    margin-top: 20px;
+
+    padding: 18px;
+
+    background: var(--bg-secondary);
+
+    border-left: 4px solid var(--primary);
+
+    border-radius: 10px;
+
+}
+
+.graph-help p {
+
+    margin-bottom: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+
+/* 11. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    #graph-canvas {
+
+        height: 350px;
+
+    }
+
+    .graph-presets {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    #graph-canvas {
+
+        height: 300px;
+
+    }
+
+    .graph-input-group,
+    .graph-evaluation {
+
+        padding: 12px;
+
+    }
+
+    .graph-input-row {
+
+        gap: 6px;
+
+    }
+
+    #graph-expression {
+
+        font-size: 14px;
+
+        padding: 10px;
+
+    }
+
+    .graph-prefix {
+
+        font-size: 16px;
+
+    }
+
+    #graph-add {
+
+        padding: 10px;
+
+        font-size: 12px;
+
+    }
+
+    .graph-toolbar {
+
+        justify-content: center;
+
+    }
+
+    .graph-function-label {
+
+        font-size: 12px;
+
+    }
+
+    .graph-function-item button {
+
+        width: 44px;
+
+        height: 44px;
+
+    }
+
+    .graph-information {
+
+        font-size: 10px;
+
+    }
+
+}
+
+
+/* =========================================
+   ADVANCED THEME MANAGEMENT
+========================================= */
+
+/* 01. SYSTEM THEME OPTION */
+
+.theme-menu .system-theme-option {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 10px;
+
+    padding: 12px;
+
+    border-top: 1px solid var(--border-color);
+
+    border-radius: 8px;
+
+}
+
+.system-theme-option > i:first-child {
+
+    width: 24px;
+
+    color: var(--accent);
+
+    font-size: 18px;
+
+    text-align: center;
+
+}
+
+.system-theme-option span {
+
+    flex: 1;
+
+    text-align: left;
+
+}
+
+/* 02. ACTIVE SYSTEM THEME */
+
+.theme-menu .system-theme-option.active {
+
+    background: var(--bg-button);
+
+    border: 1px solid var(--primary);
+
+    color: var(--accent);
+
+}
+
+.system-theme-option.active .theme-check {
+
+    display: inline-block;
+
+}
+
+/* 03. KEYBOARD FOCUS */
+
+.theme-option:focus-visible,
+#theme-toggle:focus-visible {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 3px;
+
+}
+
+/* 04. THEME SWITCH TRANSITIONS */
+
+body,
+.sidebar,
+.top-header,
+.calculator-card,
+.history-panel,
+.display-container,
+.calculator-buttons button,
+.memory-buttons button,
+.nav-btn,
+.theme-menu,
+.footer {
+
+    transition:
+
+        background-color 0.25s ease,
+
+        color 0.25s ease,
+
+        border-color 0.25s ease,
+
+        box-shadow 0.25s ease;
+
+}
+
+/* 05. THEME MENU ANIMATION */
+
+.theme-menu.active {
+
+    animation: theme-menu-open 0.2s ease;
+
+}
+
+@keyframes theme-menu-open {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-8px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+/* 06. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .theme-menu.active {
+
+        animation: none;
+
+    }
+
+    body,
+    .sidebar,
+    .top-header,
+    .calculator-card,
+    .history-panel,
+    .display-container,
+    .calculator-buttons button,
+    .memory-buttons button,
+    .nav-btn,
+    .theme-menu,
+    .footer {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* =========================================
+   KEYBOARD SHORTCUT MANAGEMENT DESIGN
+========================================= */
+
+
+/* 01. KEYBOARD BUTTON FEEDBACK */
+
+.keyboard-active {
+
+    background: var(--primary) !important;
+
+    color: white !important;
+
+    transform: scale(0.94) !important;
+
+    box-shadow: 0 0 15px var(--accent);
+
+}
+
+
+/* 02. HEADER HELP BUTTON */
+
+#keyboard-help-btn {
+
+    width: 45px;
+
+    height: 45px;
+
+    background: var(--bg-button);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+
+}
+
+#keyboard-help-btn:hover {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+
+/* 03. KEYBOARD HELP MODAL */
+
+.keyboard-help-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    margin: auto;
+
+    width: min(600px, calc(100% - 32px));
+
+    max-height: 85vh;
+
+    padding: 25px;
+
+    overflow-y: auto;
+
+    background: var(--bg-card);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 20px;
+
+    box-shadow: var(--shadow);
+
+}
+
+.keyboard-help-modal::backdrop {
+
+    background: rgba(0, 0, 0, 0.7);
+
+    backdrop-filter: blur(5px);
+
+}
+
+.keyboard-help-modal[open] {
+
+    animation: keyboard-modal-open 0.25s ease;
+
+}
+
+@keyframes keyboard-modal-open {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.95);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+/* 04. MODAL HEADER */
+
+.keyboard-modal-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+.keyboard-modal-header h2 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 21px;
+
+}
+
+.keyboard-modal-header h2 i {
+
+    color: var(--accent);
+
+}
+
+#keyboard-help-close {
+
+    width: 40px;
+
+    height: 40px;
+
+    flex-shrink: 0;
+
+    background: var(--bg-button);
+
+    color: var(--text-primary);
+
+    border-radius: 10px;
+
+    font-size: 20px;
+
+}
+
+#keyboard-help-close:hover {
+
+    background: var(--danger);
+
+    color: white;
+
+}
+
+
+/* 05. MODAL DESCRIPTION */
+
+.keyboard-modal-description {
+
+    margin: 18px 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+}
+
+
+/* 06. SHORTCUT LIST */
+
+.keyboard-shortcut-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+.keyboard-shortcut-item {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 12px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+}
+
+.keyboard-shortcut-item kbd {
+
+    display: inline-block;
+
+    padding: 7px 10px;
+
+    background: var(--bg-button);
+
+    color: var(--accent);
+
+    border: 1px solid var(--border-color);
+
+    border-bottom-width: 3px;
+
+    border-radius: 6px;
+
+    font-family: monospace;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+.keyboard-shortcut-item span {
+
+    color: var(--text-primary);
+
+    font-size: 13px;
+
+    text-align: right;
+
+}
+
+
+/* 07. KEYBOARD SETTINGS */
+
+.keyboard-settings {
+
+    margin-top: 20px;
+
+    padding: 15px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+}
+
+.keyboard-settings label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+}
+
+.keyboard-settings input {
+
+    width: 18px;
+
+    height: 18px;
+
+    accent-color: var(--primary);
+
+}
+
+
+/* 08. MODAL FOOTER */
+
+.keyboard-modal-footer {
+
+    margin-top: 20px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    text-align: center;
+
+}
+
+
+/* 09. ACCESSIBILITY */
+
+#keyboard-help-btn:focus-visible,
+#keyboard-help-close:focus-visible,
+.keyboard-settings input:focus-visible {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 3px;
+
+}
+
+
+/* 10. RESPONSIVE DESIGN */
+
+@media (max-width: 480px) {
+
+    .keyboard-help-modal {
+
+        padding: 15px;
+
+        border-radius: 14px;
+
+    }
+
+    .keyboard-modal-header h2 {
+
+        font-size: 16px;
+
+    }
+
+    .keyboard-shortcut-item {
+
+        padding: 10px;
+
+        gap: 8px;
+
+    }
+
+    .keyboard-shortcut-item kbd {
+
+        font-size: 10px;
+
+        padding: 6px;
+
+    }
+
+    .keyboard-shortcut-item span {
+
+        font-size: 11px;
+
+    }
+
+    #keyboard-help-btn {
+
+        width: 40px;
+
+        height: 40px;
+
+        font-size: 15px;
+
+    }
+
+}
+
+
+/* 11. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .keyboard-help-modal[open] {
+
+        animation: none;
+
+    }
+
+    .keyboard-active {
+
+        transform: none !important;
+
+    }
+
+}
+
+
+/* =========================================
+   SMARTCALC PRO - VOICE ASSISTANT DESIGN
+========================================= */
+
+
+/* 01. VOICE MODAL */
+
+.voice-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    margin: auto;
+
+    width: min(550px, calc(100% - 30px));
+
+    max-height: 90vh;
+
+    padding: 25px;
+
+    overflow-y: auto;
+
+    background: var(--bg-card);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+
+}
+
+.voice-modal::backdrop {
+
+    background: rgba(0, 0, 0, 0.75);
+
+    backdrop-filter: blur(6px);
+
+}
+
+
+/* 02. MODAL HEADER */
+
+.voice-modal-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+.voice-modal-header h2 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 22px;
+
+}
+
+.voice-modal-header h2 i {
+
+    color: var(--accent);
+
+}
+
+#voice-close {
+
+    width: 42px;
+
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: var(--bg-button);
+
+    color: var(--text-primary);
+
+    cursor: pointer;
+
+    font-size: 20px;
+
+}
+
+#voice-close:hover {
+
+    background: var(--danger);
+
+    color: white;
+
+}
+
+
+/* 03. DESCRIPTION */
+
+.voice-description {
+
+    margin: 18px 0;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+
+    font-size: 14px;
+
+}
+
+
+/* 04. LANGUAGE SELECTOR */
+
+.voice-language label,
+.voice-manual-input label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+}
+
+.voice-language select,
+.voice-manual-input input {
+
+    width: 100%;
+
+    padding: 12px;
+
+    background: var(--bg-secondary);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    font-size: 14px;
+
+}
+
+
+/* 05. MICROPHONE AREA */
+
+.voice-microphone-area {
+
+    padding: 35px 10px 25px;
+
+    text-align: center;
+
+}
+
+#voice-mic-button {
+
+    width: 90px;
+
+    height: 90px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: var(--gradient);
+
+    color: white;
+
+    font-size: 34px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 25px rgba(124, 58, 237, 0.4);
+
+    transition: transform 0.25s ease;
+
+}
+
+#voice-mic-button:hover {
+
+    transform: scale(1.08);
+
+}
+
+#voice-mic-button:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}
+
+#voice-mic-button.listening {
+
+    background: #dc2626;
+
+    animation: voice-mic-pulse 1.5s infinite;
+
+}
+
+
+/* 06. MICROPHONE ANIMATION */
+
+@keyframes voice-mic-pulse {
+
+    0% {
+
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+
+    }
+
+    70% {
+
+        box-shadow: 0 0 0 22px rgba(239, 68, 68, 0);
+
+    }
+
+    100% {
+
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+
+    }
+
+}
+
+
+/* 07. VOICE STATUS */
+
+#voice-status {
+
+    margin-top: 25px;
+
+    min-height: 22px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+}
+
+
+/* 08. TRANSCRIPT AND RESULT */
+
+.voice-transcript-box,
+.voice-result-box {
+
+    margin-bottom: 15px;
+
+    padding: 18px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 14px;
+
+}
+
+.voice-transcript-box h3,
+.voice-result-box h3 {
+
+    margin-bottom: 10px;
+
+    color: var(--accent);
+
+    font-size: 13px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+}
+
+#voice-transcript {
+
+    color: var(--text-primary);
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+#voice-result {
+
+    color: var(--text-primary);
+
+    font-size: clamp(20px, 5vw, 32px);
+
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* 09. MANUAL COMMAND INPUT */
+
+.voice-manual-input {
+
+    margin: 20px 0;
+
+}
+
+#voice-run-command {
+
+    width: 100%;
+
+    margin-top: 10px;
+
+}
+
+
+/* 10. VOICE SETTINGS */
+
+.voice-settings {
+
+    margin: 20px 0;
+
+    padding: 15px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+}
+
+.voice-settings label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+}
+
+.voice-settings input {
+
+    width: 18px;
+
+    height: 18px;
+
+    accent-color: var(--primary);
+
+}
+
+
+/* 11. EXAMPLE COMMANDS */
+
+.voice-examples {
+
+    padding: 18px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 14px;
+
+}
+
+.voice-examples h3 {
+
+    margin-bottom: 12px;
+
+    color: var(--accent);
+
+    font-size: 15px;
+
+}
+
+.voice-examples p {
+
+    margin: 9px 0;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+}
+
+
+/* 12. FOOTER */
+
+.voice-footer {
+
+    margin-top: 20px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+
+    font-size: 11px;
+
+}
+
+
+/* 13. ACCESSIBILITY */
+
+.voice-modal button:focus-visible,
+.voice-modal input:focus-visible,
+.voice-modal select:focus-visible {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 3px;
+
+}
+
+
+/* 14. RESPONSIVE DESIGN */
+
+@media (max-width: 480px) {
+
+    .voice-modal {
+
+        padding: 16px;
+
+        border-radius: 16px;
+
+    }
+
+    .voice-modal-header h2 {
+
+        font-size: 18px;
+
+    }
+
+    #voice-mic-button {
+
+        width: 75px;
+
+        height: 75px;
+
+        font-size: 28px;
+
+    }
+
+    .voice-transcript-box,
+    .voice-result-box {
+
+        padding: 14px;
+
+    }
+
+}
+
+
+/* 15. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #voice-mic-button.listening {
+
+        animation: none;
+
+    }
+
+    #voice-mic-button:hover {
+
+        transform: none;
+
+    }
+
+}
+
+
+/* =========================================
+   SMARTCALC PRO - APPLICATION CONTROLLER UI
+========================================= */
+
+
+/* 01. NETWORK STATUS */
+
+.network-status {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px;
+
+    margin-bottom: 12px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    font-size: 12px;
+
+    color: var(--text-secondary);
+
+}
+
+.network-dot {
+
+    width: 9px;
+
+    height: 9px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+
+}
+
+.network-status.offline .network-dot {
+
+    background: #ef4444;
+
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+
+}
+
+.network-status.offline .network-label {
+
+    color: var(--danger);
+
+}
+
+
+/* 02. INSTALL APPLICATION BUTTON */
+
+.install-app-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 14px 10px;
+
+    margin-bottom: 15px;
+
+    background: var(--gradient);
+
+    color: white;
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+
+}
+
+.install-app-btn[hidden] {
+
+    display: none;
+
+}
+
+.install-app-btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 20px rgba(124, 58, 237, 0.3);
+
+}
+
+.install-app-btn:active {
+
+    transform: scale(0.97);
+
+}
+
+
+/* 03. NAVIGATION ACCESSIBILITY */
+
+.nav-btn:focus-visible,
+.install-app-btn:focus-visible,
+#menu-toggle:focus-visible,
+#fullscreen-btn:focus-visible {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 3px;
+
+}
+
+
+/* 04. FULLSCREEN MODE */
+
+:fullscreen .app-container {
+
+    min-height: 100vh;
+
+}
+
+:fullscreen .main-content {
+
+    min-height: 100vh;
+
+}
+
+
+/* 05. MOBILE HEADER FIX */
+
+@media (max-width: 480px) {
+
+    .top-header {
+
+        flex-wrap: wrap;
+
+        gap: 10px;
+
+    }
+
+    .header-title {
+
+        min-width: 0;
+
+    }
+
+    .header-title h1 {
+
+        font-size: 18px;
+
+    }
+
+    .header-actions {
+
+        flex-wrap: wrap;
+
+        gap: 6px;
+
+    }
+
+}
+
+
+/* 06. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .install-app-btn {
+
+        transition: none;
+
+    }
+
+    .install-app-btn:hover {
+
+        transform: none;
+
+    }
+
+}
+
+
+/* END OF APPLICATION CONTROLLER CSS */
+
+
+/* END OF VOICE ASSISTANT CSS */
+
+
+/* END OF KEYBOARD CSS */
+
+
+/* END OF ADVANCED THEME CSS */
+
+/* END OF GRAPH CALCULATOR CSS */
+
+
+/* END OF CURRENCY CONVERTER CSS */
+
+
+/* END OF UNIT CONVERTER CSS */
+
+
+/* END OF PROGRAMMER CALCULATOR CSS */
+
+/* END OF SCIENTIFIC CALCULATOR CSS */
+
+
+/* END OF ADVANCED HISTORY CSS */
+
+
+/* END OF STYLE.CSS */

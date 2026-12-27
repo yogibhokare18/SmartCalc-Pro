@@ -1,0 +1,624 @@
+
+/* =========================================
+   SMARTCALC PRO - RESPONSIVE DESIGN
+   Developer: Yoginand Bhokare
+   Brand: CODEWITHYOGI_2005
+   Version: 1.0.0
+========================================= */
+
+
+/* 01. LARGE DESKTOP SCREENS */
+
+@media (min-width: 1600px) {
+
+    .sidebar {
+        width: 290px;
+    }
+
+    .main-content {
+        padding: 35px;
+    }
+
+    .workspace {
+        grid-template-columns:
+            minmax(0, 1fr) 350px;
+
+        gap: 30px;
+    }
+
+    .calculator-card {
+        padding: 35px;
+    }
+
+    .calculator-buttons button {
+        min-height: 85px;
+        font-size: 28px;
+    }
+
+    #display {
+        font-size: 55px;
+    }
+}
+
+
+/* 02. STANDARD DESKTOP */
+
+@media (max-width: 1440px) {
+
+    .sidebar {
+        width: 240px;
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+
+    .workspace {
+        grid-template-columns:
+            minmax(0, 1fr) 280px;
+
+        gap: 20px;
+    }
+
+    .calculator-buttons button {
+        min-height: 65px;
+    }
+}
+
+
+/* 03. LAPTOP SCREENS */
+
+@media (max-width: 1200px) {
+
+    .sidebar {
+        width: 215px;
+        padding: 20px 12px;
+    }
+
+    .brand h2 {
+        font-size: 21px;
+    }
+
+    .brand > i {
+        font-size: 38px;
+    }
+
+    .nav-btn {
+        padding: 13px 10px;
+        font-size: 13px;
+        gap: 10px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .workspace {
+        grid-template-columns:
+            minmax(0, 1fr) 240px;
+
+        gap: 15px;
+    }
+
+    .calculator-card {
+        padding: 20px;
+    }
+
+    .history-panel {
+        padding: 15px;
+    }
+
+    .calculator-buttons {
+        gap: 10px;
+    }
+
+    .calculator-buttons button {
+        min-height: 60px;
+        font-size: 21px;
+    }
+
+    .header-title h1 {
+        font-size: 23px;
+    }
+}
+
+
+/* 04. TABLET LANDSCAPE */
+
+@media (max-width: 1024px) {
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .history-panel {
+        width: 100%;
+        min-height: 180px;
+        max-height: 350px;
+    }
+
+    .calculator-card {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .calculator-buttons button {
+        min-height: 70px;
+        font-size: 24px;
+    }
+
+    .top-header {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .header-actions button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .history-header h2 {
+        font-size: 18px;
+    }
+}
+
+
+/* 05. TABLET PORTRAIT & MOBILE SIDEBAR */
+
+@media (max-width: 768px) {
+
+    .app-container {
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        width: 270px;
+        max-width: 85vw;
+
+        height: 100vh;
+        height: 100dvh;
+
+        z-index: 2000;
+
+        transform: translateX(-100%);
+        visibility: hidden;
+
+        transition:
+            transform 0.3s ease,
+            visibility 0.3s ease;
+
+        box-shadow:
+            10px 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Open Mobile Sidebar */
+
+    .sidebar.active {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+
+        background: rgba(0, 0, 0, 0.6);
+
+        z-index: 1999;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition: 0.3s ease;
+    }
+
+    .sidebar-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+    }
+
+    #menu-toggle {
+        display: flex;
+
+        width: 40px;
+        height: 40px;
+
+        flex-shrink: 0;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .top-header {
+        margin-bottom: 20px;
+    }
+
+    .header-title h1 {
+        font-size: 20px;
+    }
+
+    .header-title p {
+        font-size: 11px;
+    }
+
+    .calculator-card {
+        max-width: 100%;
+    }
+
+    .calculator-buttons button {
+        min-height: 65px;
+        font-size: 22px;
+    }
+
+    .display-container {
+        padding: 15px;
+    }
+
+    #display {
+        height: 60px;
+        font-size: 38px;
+    }
+
+    .workspace {
+        gap: 20px;
+    }
+
+    .footer {
+        margin-top: 20px;
+    }
+}
+
+
+/* 06. MOBILE DEVICES */
+
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 10px;
+    }
+
+    .top-header {
+        padding: 12px;
+        gap: 8px;
+        border-radius: 12px;
+    }
+
+    .header-title {
+        min-width: 0;
+    }
+
+    .header-title h1 {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .header-title p {
+        display: none;
+    }
+
+    .header-actions {
+        gap: 5px;
+    }
+
+    .header-actions button,
+    #menu-toggle {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    #fullscreen-btn {
+        display: none;
+    }
+
+    .calculator-card {
+        padding: 15px;
+        border-radius: 16px;
+    }
+
+    .calculator-card h2 {
+        font-size: 19px;
+        margin-bottom: 18px;
+    }
+
+    .display-container {
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 12px;
+    }
+
+    .expression {
+        font-size: 14px;
+    }
+
+    #display {
+        height: 55px;
+        font-size: 32px;
+    }
+
+    #copy-result {
+        width: 32px;
+        height: 32px;
+    }
+
+    .memory-buttons {
+        gap: 5px;
+        margin-bottom: 12px;
+    }
+
+    .memory-buttons button {
+        font-size: 12px;
+        min-height: 40px;
+        padding: 8px 3px;
+    }
+
+    .calculator-buttons {
+        gap: 8px;
+    }
+
+    .calculator-buttons button {
+        min-height: 58px;
+        padding: 8px;
+        font-size: 20px;
+        border-radius: 10px;
+    }
+
+    .history-panel {
+        padding: 15px;
+        min-height: 150px;
+        max-height: 300px;
+    }
+
+    .history-header h2 {
+        font-size: 17px;
+    }
+
+    .history-result {
+        font-size: 21px;
+    }
+
+    .history-expression {
+        font-size: 13px;
+    }
+
+    .history-time {
+        font-size: 10px;
+    }
+
+    .converter-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .result-box {
+        font-size: 21px;
+        padding: 15px;
+    }
+
+    .primary-btn {
+        width: 100%;
+    }
+
+    .footer {
+        padding: 15px 10px;
+    }
+
+    .footer p {
+        font-size: 11px;
+    }
+
+    .footer a {
+        font-size: 13px;
+    }
+}
+
+
+/* 07. EXTRA SMALL MOBILE DEVICES */
+
+@media (max-width: 360px) {
+
+    .main-content {
+        padding: 8px;
+    }
+
+    .top-header {
+        padding: 8px;
+    }
+
+    .header-title h1 {
+        font-size: 14px;
+    }
+
+    .calculator-card {
+        padding: 12px;
+    }
+
+    .calculator-buttons {
+        gap: 6px;
+    }
+
+    .calculator-buttons button {
+        min-height: 52px;
+        font-size: 18px;
+    }
+
+    #display {
+        font-size: 28px;
+    }
+
+    .memory-buttons button {
+        font-size: 11px;
+    }
+
+    .sidebar {
+        width: 240px;
+    }
+}
+
+
+/* 08. MOBILE LANDSCAPE MODE */
+
+@media (max-height: 500px)
+       and (orientation: landscape) {
+
+    .sidebar {
+        overflow-y: auto;
+    }
+
+    .brand {
+        padding: 10px 0 20px;
+    }
+
+    .brand > i {
+        font-size: 28px;
+    }
+
+    .navigation {
+        gap: 6px;
+    }
+
+    .nav-btn {
+        padding: 10px;
+    }
+
+    .calculator-buttons button {
+        min-height: 45px;
+        font-size: 18px;
+    }
+
+    #display {
+        height: 45px;
+        font-size: 28px;
+    }
+
+    .display-container {
+        padding: 10px;
+    }
+}
+
+
+/* 09. TOUCHSCREEN OPTIMIZATION */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .calculator-buttons button:hover,
+    .nav-btn:hover,
+    .history-item:hover,
+    .header-actions button:hover {
+
+        transform: none;
+    }
+
+    .calculator-buttons button:active {
+        transform: scale(0.96);
+    }
+
+    .calculator-buttons button {
+        min-height: 48px;
+    }
+
+    .memory-buttons button {
+        min-height: 44px;
+    }
+
+    #menu-toggle,
+    .header-actions button,
+    #copy-result,
+    #clear-history {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+
+/* 10. RESPONSIVE GRAPH */
+
+#graph-container {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+#graph-container canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* 11. PRINT STYLES */
+
+@media print {
+
+    .sidebar,
+    .sidebar-overlay,
+    .header-actions,
+    #menu-toggle,
+    .calculator-buttons,
+    .memory-buttons,
+    #copy-result,
+    #clear-history,
+    .footer {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .main-content {
+        padding: 0;
+    }
+
+    .workspace {
+        display: block;
+    }
+
+    .calculator-card,
+    .history-panel,
+    .top-header,
+    .display-container,
+    .history-item {
+        background: white;
+        color: black;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    #display,
+    .expression,
+    .history-result,
+    .history-expression,
+    .history-time {
+        color: black;
+    }
+
+    .history-panel {
+        margin-top: 20px;
+        max-height: none;
+        overflow: visible;
+    }
+}
+
+
+/* END OF RESPONSIVE.CSS */

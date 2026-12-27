@@ -1,0 +1,390 @@
+
+/* =========================================
+   SMARTCALC PRO - THEME SYSTEM
+   Developer: Yoginand Bhokare
+   Brand: CODEWITHYOGI_2005
+   Version: 1.0.0
+========================================= */
+
+
+/* 01. DEFAULT DARK THEME */
+
+body[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    --bg-primary: #0b1120;
+    --bg-secondary: #111827;
+    --bg-card: #1e293b;
+    --bg-button: #253247;
+
+    --primary: #7c3aed;
+    --secondary: #2563eb;
+    --accent: #a78bfa;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+
+    --border-color: #334155;
+    --danger: #ef4444;
+    --success: #22c55e;
+
+    --gradient: linear-gradient(
+        135deg, #2563eb, #7c3aed
+    );
+
+    --shadow: 0 10px 35px
+        rgba(0, 0, 0, 0.25);
+}
+
+
+/* 02. LIGHT THEME */
+
+body[data-theme="light"] {
+
+    color-scheme: light;
+
+    --bg-primary: #e2e8f0;
+    --bg-secondary: #ffffff;
+    --bg-card: #f1f5f9;
+    --bg-button: #e2e8f0;
+
+    --primary: #2563eb;
+    --secondary: #1d4ed8;
+    --accent: #6d28d9;
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+
+    --border-color: #cbd5e1;
+    --danger: #b91c1c;
+    --success: #15803d;
+
+    --gradient: linear-gradient(
+        135deg, #2563eb, #7c3aed
+    );
+
+    --shadow: 0 10px 30px
+        rgba(15, 23, 42, 0.10);
+}
+
+
+/* 03. AMOLED BLACK THEME */
+
+body[data-theme="amoled"] {
+
+    color-scheme: dark;
+
+    --bg-primary: #000000;
+    --bg-secondary: #080808;
+    --bg-card: #111111;
+    --bg-button: #202020;
+
+    --primary: #7c3aed;
+    --secondary: #2563eb;
+    --accent: #c4b5fd;
+
+    --text-primary: #ffffff;
+    --text-secondary: #a3a3a3;
+
+    --border-color: #292929;
+    --danger: #ef4444;
+    --success: #22c55e;
+
+    --gradient: linear-gradient(
+        135deg, #1d4ed8, #7c3aed
+    );
+
+    --shadow: 0 10px 30px
+        rgba(124, 58, 237, 0.10);
+}
+
+
+/* 04. NEON PURPLE THEME */
+
+body[data-theme="purple"] {
+
+    color-scheme: dark;
+
+    --bg-primary: #160b2e;
+    --bg-secondary: #21113d;
+    --bg-card: #291747;
+    --bg-button: #402365;
+
+    --primary: #9333ea;
+    --secondary: #7e22ce;
+    --accent: #d8b4fe;
+
+    --text-primary: #faf5ff;
+    --text-secondary: #c4b5fd;
+
+    --border-color: #583b80;
+    --danger: #fb7185;
+    --success: #4ade80;
+
+    --gradient: linear-gradient(
+        135deg, #7e22ce, #a21caf
+    );
+
+    --shadow: 0 10px 35px
+        rgba(168, 85, 247, 0.20);
+}
+
+
+/* 05. OCEAN BLUE THEME */
+
+body[data-theme="ocean"] {
+
+    color-scheme: dark;
+
+    --bg-primary: #082032;
+    --bg-secondary: #0c293d;
+    --bg-card: #12354b;
+    --bg-button: #164e63;
+
+    --primary: #0891b2;
+    --secondary: #0369a1;
+    --accent: #67e8f9;
+
+    --text-primary: #ecfeff;
+    --text-secondary: #a5d8e8;
+
+    --border-color: #24566b;
+    --danger: #fb7185;
+    --success: #34d399;
+
+    --gradient: linear-gradient(
+        135deg, #0369a1, #0e7490
+    );
+
+    --shadow: 0 10px 35px
+        rgba(6, 182, 212, 0.15);
+}
+
+
+/* 06. SMOOTH THEME TRANSITIONS */
+
+body,
+.sidebar,
+.top-header,
+.calculator-card,
+.display-container,
+.history-panel,
+.history-item,
+.footer,
+button,
+input,
+select {
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.2s ease;
+}
+
+
+/* 07. THEME SELECTOR CONTAINER */
+
+.theme-selector {
+
+    position: relative;
+}
+
+
+/* 08. THEME DROPDOWN */
+
+.theme-menu {
+
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+
+    width: 230px;
+    padding: 12px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    box-shadow: var(--shadow);
+
+    z-index: 1000;
+
+    display: none;
+}
+
+
+/* SHOW THEME MENU */
+
+.theme-menu.active {
+
+    display: block;
+    animation: themeMenuFade 0.2s ease;
+}
+
+.theme-menu h3 {
+
+    font-size: 14px;
+    color: var(--text-secondary);
+
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+
+/* 09. THEME OPTIONS */
+
+.theme-menu .theme-option {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 12px;
+
+    width: 100%;
+    height: auto;
+    padding: 12px;
+
+    margin-bottom: 6px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    color: var(--text-primary);
+    font-size: 14px;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+.theme-menu .theme-option:hover {
+
+    background: var(--bg-card);
+    color: var(--text-primary);
+    transform: none;
+}
+
+.theme-menu .theme-option.active {
+
+    background: var(--bg-card);
+    border-color: var(--primary);
+}
+
+
+/* 10. THEME COLOR PREVIEWS */
+
+.theme-preview {
+
+    width: 24px;
+    height: 24px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    border: 2px solid #94a3b8;
+}
+
+.theme-preview.dark {
+
+    background: linear-gradient(
+        135deg, #0b1120, #7c3aed
+    );
+}
+
+.theme-preview.light {
+
+    background: linear-gradient(
+        135deg, #ffffff, #2563eb
+    );
+}
+
+.theme-preview.amoled {
+
+    background: linear-gradient(
+        135deg, #000000, #292929
+    );
+}
+
+.theme-preview.purple {
+
+    background: linear-gradient(
+        135deg, #291747, #a855f7
+    );
+}
+
+.theme-preview.ocean {
+
+    background: linear-gradient(
+        135deg, #082032, #0891b2
+    );
+}
+
+
+/* 11. SELECTED THEME ICON */
+
+.theme-check {
+
+    margin-left: auto;
+    color: var(--success);
+    visibility: hidden;
+}
+
+.theme-option.active .theme-check {
+
+    visibility: visible;
+}
+
+
+/* 12. THEME MENU ANIMATION */
+
+@keyframes themeMenuFade {
+
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 13. MOBILE THEME MENU */
+
+@media (max-width: 480px) {
+
+    .theme-menu {
+        width: 200px;
+        max-width: calc(100vw - 32px);
+    }
+
+    .theme-menu .theme-option {
+        font-size: 13px;
+        padding: 10px;
+    }
+}
+
+
+/* 14. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* END OF THEMES.CSS */
